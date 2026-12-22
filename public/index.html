@@ -6,7 +6,7 @@
   <title>ARTHANA Wedding & Events — Running Event Management</title>
   <meta name="description" content="Dashboard Manajemen Running Event & Kalender Operasional Wedding Organizer ARTHANA">
   <link rel="icon" type="image/png" href="/assets/logo.png">
-  <link rel="stylesheet" href="/css/app.css?v=2.6">
+  <link rel="stylesheet" href="/css/app.css?v=2.7">
 </head>
 <body class="locked">
 
@@ -469,164 +469,209 @@
         <div class="section-head">
           <div>
             <h3>Pengaturan & Manajemen Data</h3>
-            <div style="font-size:13px;color:var(--text-muted)">Pusat kontrol database, reset sistem, pencadangan (backup), dan sinkronisasi cloud.</div>
+            <div style="font-size:13px;color:var(--text-muted)">Pusat kontrol tema visual, sinkronisasi Google Sheets, pencadangan database, dan pemeliharaan sistem.</div>
           </div>
-          <button class="btn secondary" onclick="triggerSyncNow()">
+          <button class="btn primary" onclick="triggerSyncNow()" title="Tarik data terbaru dari Google Sheets">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
             <span>Sinkronkan Sekarang</span>
           </button>
         </div>
 
-        <!-- Database Metrics Overview -->
-        <div class="grid stats" style="margin-bottom:20px">
+        <!-- Database Metrics Overview (Properly Contained & Clean) -->
+        <div class="grid stats" style="margin-bottom:22px">
           <div class="stat">
             <div class="label">DATA EVENT</div>
             <div class="num" id="settEventCount">0</div>
+            <div class="sub">Total jadwal acara</div>
           </div>
           <div class="stat">
             <div class="label">DATA PENGANTIN</div>
             <div class="num" id="settClientCount" style="color:var(--gold)">0</div>
+            <div class="sub">Klien terdaftar</div>
           </div>
           <div class="stat">
             <div class="label">CHECKLIST TASK</div>
             <div class="num" id="settTaskCount">0</div>
+            <div class="sub">Daftar tugas</div>
           </div>
           <div class="stat">
             <div class="label">ANGGOTA TIM</div>
             <div class="num" id="settTeamCount">0</div>
+            <div class="sub">Kru WO aktif</div>
           </div>
           <div class="stat">
             <div class="label">STATUS SYNC</div>
-            <div class="num" id="settSyncStatus" style="font-size:15px;font-weight:700;color:var(--success)">Aktif</div>
-          </div>
-        <!-- Section: Pengaturan Tampilan & Tema (User-Friendly Display Options) -->
-        <div class="card pad section" style="margin-top:0;margin-bottom:20px">
-          <div class="section-head" style="margin-bottom:8px">
-            <div>
-              <h3>Tampilan & Mode Warna</h3>
-              <div style="font-size:13px;color:var(--text-muted)">Sesuaikan tema visual dashboard ARTHANA agar selalu nyaman di mata sesuai kondisi cahaya.</div>
-            </div>
-          </div>
-
-          <div class="theme-options-grid">
-            <div id="settThemeLight" class="theme-option-card active" onclick="setTheme('light')">
-              <div class="theme-option-preview light-preview">
-                <div class="preview-bar"></div>
-                <div class="preview-box"></div>
-              </div>
-              <div class="theme-option-content">
-                <div class="theme-option-title">☀️ Mode Terang (Light Mode)</div>
-                <div class="theme-option-desc">Kontras tinggi, bersih, dan segar. Sangat nyaman untuk operasional di siang hari.</div>
-              </div>
-              <div class="theme-check-icon">✓</div>
-            </div>
-
-            <div id="settThemeDark" class="theme-option-card" onclick="setTheme('dark')">
-              <div class="theme-option-preview dark-preview">
-                <div class="preview-bar"></div>
-                <div class="preview-box"></div>
-              </div>
-              <div class="theme-option-content">
-                <div class="theme-option-title">🌙 Mode Gelap (Dark Mode)</div>
-                <div class="theme-option-desc">Nuansa obsidian mewah, meredam silau lampu dan nyaman di mata saat malam hari.</div>
-              </div>
-              <div class="theme-check-icon">✓</div>
-            </div>
+            <div class="num" id="settSyncStatus" style="font-size:16px;font-weight:800;color:var(--success)">Aktif</div>
+            <div class="sub"><span class="dot green"></span>Google Sheets</div>
           </div>
         </div>
 
-        <!-- Section: Danger Zone (Reset Data) -->
-        <div class="card pad section danger-zone-card">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-            <span style="font-size:22px">⚠️</span>
-            <h3 style="color:#ef4444;margin:0">Zona Bahaya: Reset Database</h3>
-          </div>
-          <p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;line-height:1.5">
-            Pilih opsi reset di bawah ini dengan hati-hati. Sangat disarankan untuk mengunduh file cadangan (backup) data terlebih dahulu sebelum melakukan reset.
-          </p>
+        <!-- Executive 2-Column Settings Grid -->
+        <div class="settings-grid">
+          
+          <!-- LEFT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:22px">
+            
+            <!-- Card 1: Theme & Display Options -->
+            <div class="setting-card">
+              <div class="setting-card-head">
+                <div class="setting-card-title">
+                  <span style="font-size:20px">🎨</span>
+                  <div>
+                    <h3>Tampilan & Mode Warna</h3>
+                    <div class="setting-card-desc">Pilih tema visual yang paling nyaman di mata saat operasional lapangan.</div>
+                  </div>
+                </div>
+              </div>
 
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <h4>1. Kosongkan Data Acara & Pengantin (Clean Slate)</h4>
-              <p>Menghapus seluruh event kalender, daftar pengantin, tugas checklist, dan live notes. Daftar anggota tim ARTHANA tetap dipertahankan.</p>
+              <div class="theme-options-grid" style="margin-top:0">
+                <div id="settThemeLight" class="theme-option-card active" onclick="setTheme('light')">
+                  <div class="theme-option-preview light-preview">
+                    <div class="preview-bar" style="background:#c59b27;border-color:#b0891e"></div>
+                    <div class="preview-box"></div>
+                  </div>
+                  <div class="theme-option-content">
+                    <div class="theme-option-title">☀️ Emas & Putih (Mode Terang)</div>
+                    <div class="theme-option-desc">Latar putih bersih dengan aksen Champagne Gold mewah. Segar dan kontras tinggi untuk siang hari.</div>
+                  </div>
+                  <div class="theme-check-icon">✓</div>
+                </div>
+
+                <div id="settThemeDark" class="theme-option-card" onclick="setTheme('dark')">
+                  <div class="theme-option-preview dark-preview">
+                    <div class="preview-bar" style="background:#ffffff;border-color:#ffffff"></div>
+                    <div class="preview-box"></div>
+                  </div>
+                  <div class="theme-option-content">
+                    <div class="theme-option-title">🌙 Hitam & Putih (Mode Gelap)</div>
+                    <div class="theme-option-desc">Latar hitam pekat (*pitch black*) dengan teks putih tajam. Elegan, meredam silau di malam hari.</div>
+                  </div>
+                  <div class="theme-check-icon">✓</div>
+                </div>
+              </div>
             </div>
-            <button class="btn btn-danger" onclick="openResetModal('clean_events')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-              <span>Kosongkan Acara</span>
-            </button>
-          </div>
 
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <h4>2. Reset Total Sistem (Factory Reset)</h4>
-              <p>Menghapus <b>seluruh data tanpa sisa</b>: acara, pengantin, tugas, catatan, dan kru tim. Cocok untuk setup dari nol.</p>
+            <!-- Card 2: Cloud Sync & Google Integration -->
+            <div class="setting-card">
+              <div class="setting-card-head">
+                <div class="setting-card-title">
+                  <span style="font-size:20px">☁️</span>
+                  <div>
+                    <h3>Integrasi Google Sheets & Kalender</h3>
+                    <div class="setting-card-desc">Sinkronisasi cloud otomatis 2 arah dan notifikasi kalender HP.</div>
+                  </div>
+                </div>
+                <button class="btn small secondary" onclick="triggerSyncNow()">
+                  🔄 Refresh Data
+                </button>
+              </div>
+
+              <div class="setting-badge-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <div style="flex:1">
+                  <div>Spreadsheet Terhubung: <b>Database Arthana Wedding</b></div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">ID: 1etCaCU2cleeMn4SFwplyWBCZRXV_i_0Gp-OpQcIH_Hk</div>
+                </div>
+                <a href="https://docs.google.com/spreadsheets/d/1etCaCU2cleeMn4SFwplyWBCZRXV_i_0Gp-OpQcIH_Hk/edit" target="_blank" class="btn small secondary" style="font-size:11px;padding:4px 8px">Buka Sheet ↗</a>
+              </div>
+
+              <div class="setting-badge-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div style="flex:1">
+                  <div>Alarm Google Calendar: <b>Otomatis Aktif</b></div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Pengingat otomatis di HP: H-30 Hari, H-15 Hari, H-7 Hari, dan H-1 Hari.</div>
+                </div>
+              </div>
             </div>
-            <button class="btn btn-danger" onclick="openResetModal('factory_reset')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
-              <span>Reset Total Pabrik</span>
-            </button>
+
           </div>
 
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <h4>3. Kembalikan ke Contoh Data Demo</h4>
-              <p>Mengisi ulang database dengan contoh data demo Wedding Organizer ARTHANA untuk keperluan pengujian sistem.</p>
+          <!-- RIGHT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:22px">
+            
+            <!-- Card 3: Backup & Restore -->
+            <div class="setting-card">
+              <div class="setting-card-head">
+                <div class="setting-card-title">
+                  <span style="font-size:20px">💾</span>
+                  <div>
+                    <h3>Pencadangan & Pemulihan (Backup)</h3>
+                    <div class="setting-card-desc">Amankan seluruh data operasional pernikahan Anda ke file JSON offline.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="setting-item-row">
+                <div class="setting-info">
+                  <h4>Ekspor Cadangan Database (.json)</h4>
+                  <p>Unduh file arsip lengkap berisi seluruh event, data pengantin, kru tim, checklist, dan log catatan.</p>
+                </div>
+                <button class="btn secondary" onclick="exportDataBackup()" style="gap:6px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download Backup</span>
+                </button>
+              </div>
+
+              <div class="setting-item-row">
+                <div class="setting-info">
+                  <h4>Pulihkan dari File Cadangan</h4>
+                  <p>Kembalikan database saat ini menggunakan file backup `.json` yang pernah Anda unduh.</p>
+                </div>
+                <div>
+                  <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importDataBackup(event)">
+                  <button class="btn secondary" onclick="document.getElementById('importFileInput').click()" style="gap:6px">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Pilih File Backup</span>
+                  </button>
+                </div>
+              </div>
             </div>
-            <button class="btn secondary" onclick="openResetModal('demo_data')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Muat Data Demo</span>
-            </button>
-          </div>
-        </div>
 
-        <!-- Section: Backup & Restore -->
-        <div class="card pad section">
-          <div class="section-head" style="margin-bottom:8px">
-            <h3>Pencadangan & Pemulihan (Backup & Restore)</h3>
-          </div>
-          <p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;line-height:1.5">
-            Amankan data operasional pernikahan Anda ke dalam file JSON di komputer / HP Anda, atau pulihkan data dari file cadangan sebelumnya.
-          </p>
+            <!-- Card 4: Danger Zone / System Reset -->
+            <div class="setting-card danger-zone-card">
+              <div class="setting-card-head">
+                <div class="setting-card-title">
+                  <span style="font-size:20px">⚠️</span>
+                  <div>
+                    <h3 style="color:#ef4444">Zona Bahaya: Reset Database</h3>
+                    <div class="setting-card-desc">Tindakan ini memerlukan konfirmasi ketik "RESET" untuk mencegah kesalahan.</div>
+                  </div>
+                </div>
+              </div>
 
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <h4>Ekspor Cadangan Database (.json)</h4>
-              <p>Unduh seluruh data terkini (acara, pengantin, tugas, tim, catatan) menjadi file cadangan mandiri.</p>
+              <div class="setting-item-row">
+                <div class="setting-info">
+                  <h4>1. Kosongkan Data Acara & Pengantin</h4>
+                  <p>Hapus seluruh event, client, task, dan catatan. Anggota kru tim WO tetap dipertahankan.</p>
+                </div>
+                <button class="btn btn-danger" onclick="openResetModal('clean_events')">
+                  <span>Kosongkan Acara</span>
+                </button>
+              </div>
+
+              <div class="setting-item-row">
+                <div class="setting-info">
+                  <h4>2. Reset Total Sistem (Factory Reset)</h4>
+                  <p>Hapus bersih seluruh data tanpa sisa untuk memulai sistem dari kondisi awal nol.</p>
+                </div>
+                <button class="btn btn-danger" onclick="openResetModal('factory_reset')">
+                  <span>Reset Total</span>
+                </button>
+              </div>
+
+              <div class="setting-item-row">
+                <div class="setting-info">
+                  <h4>3. Muat Contoh Data Demo</h4>
+                  <p>Isi ulang database dengan contoh jadwal simulasi untuk keperluan demo atau uji coba.</p>
+                </div>
+                <button class="btn secondary" onclick="openResetModal('demo_data')">
+                  <span>Muat Demo</span>
+                </button>
+              </div>
             </div>
-            <button class="btn secondary" onclick="exportDataBackup()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download Backup (.json)</span>
-            </button>
+
           </div>
 
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <h4>Pulihkan Database dari File Cadangan</h4>
-              <p>Pilih file `.json` hasil unduhan cadangan untuk menggantikan data saat ini secara instan.</p>
-            </div>
-            <div>
-              <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importDataBackup(event)">
-              <button class="btn secondary" onclick="document.getElementById('importFileInput').click()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>Pilih File Backup (.json)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section: Cloud Sync Information -->
-        <div class="card pad section">
-          <div class="section-head" style="margin-bottom:8px">
-            <h3>Integrasi Cloud & Google Calendar</h3>
-          </div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.6">
-            <p>Database terhubung secara otomatis ke <b>Google Sheets</b> sebagai database permanen dan <b>Google Calendar</b> untuk notifikasi alarm pengingat:</p>
-            <ul style="margin:10px 0 0 18px;padding:0">
-              <li><b>Alarm Acara Pernikahan:</b> H-30 Hari, H-15 Hari, H-1 Minggu, dan H-1 Hari.</li>
-              <li><b>Alarm Temu Klien (Meeting):</b> H-1 Hari dan H-3 Jam.</li>
-              <li><b>Penyimpanan:</b> Otomatis dibagi per chunk sel untuk performa cepat tanpa batas kapasitas.</li>
-            </ul>
-          </div>
         </div>
       </section>
 
