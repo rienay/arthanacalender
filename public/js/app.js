@@ -983,8 +983,8 @@ function calendarToday() {
 }
 
 function quickDate(ds) {
-  document.getElementById('fDate').value = ds;
   openEventModal();
+  document.getElementById('fDate').value = ds;
 }
 
 // ------------------------------------------------------------------------------
