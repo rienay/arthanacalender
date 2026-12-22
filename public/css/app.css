@@ -72,10 +72,10 @@
   --sidebar-hover: #f5f0e4;
 
   /* Refined Elevation Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 4px -1px rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0 1px 2px rgba(24, 21, 15, 0.03);
+  --shadow-sm: 0 1px 3px rgba(24, 21, 15, 0.05);
+  --shadow-card: 0 1px 3px rgba(24, 21, 15, 0.04);
+  --shadow-card-hover: 0 6px 16px -4px rgba(24, 21, 15, 0.08);
   --shadow-modal: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
 
   /* Apple Radii */
@@ -352,7 +352,7 @@ button {
 }
 
 .nav a.active {
-  background: linear-gradient(135deg, rgba(197, 155, 39, 0.16), rgba(99, 102, 241, 0.08));
+  background: var(--gold-light);
   color: var(--sidebar-text-active);
   font-weight: 750;
   border: 1px solid rgba(197, 155, 39, 0.35);
@@ -711,19 +711,11 @@ button {
 
 .dot.green {
   background: var(--success);
-  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
-  animation: pulseGreen 2s infinite;
 }
 
-@keyframes pulseGreen {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-
-.dot.yellow { background: var(--warning); box-shadow: 0 0 6px rgba(245, 158, 11, 0.35); }
-.dot.red { background: var(--danger); box-shadow: 0 0 6px rgba(239, 68, 68, 0.35); }
-.dot.blue { background: var(--info); box-shadow: 0 0 6px rgba(2, 132, 199, 0.35); }
+.dot.yellow { background: var(--warning); }
+.dot.red { background: var(--danger); }
+.dot.blue { background: var(--info); }
 
 .card {
   background: var(--bg-card);
