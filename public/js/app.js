@@ -1310,6 +1310,9 @@ function renderDetail(e) {
         <button class="btn-dispatch gcal-btn" onclick="openGoogleCalendarEvent(${e.id})" title="Buka dan pasang jadwal di Google Calendar HP">
           <span>📅</span> <span>Google Calendar</span>
         </button>
+        <button class="btn-dispatch" style="background:#fee2e2;color:#dc2626;border-color:#fecaca" onclick="deleteEvent(${e.id})" title="Hapus event ini">
+          <span>🗑️</span> <span>Hapus Event</span>
+        </button>
       </div>
     </div>
 
